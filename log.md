@@ -2,7 +2,29 @@
 
 ## Day 1
 Read the OoDIS paper and the benchmark-suite README. Created this repository.
-
 ## Day 2
 Read Ilyas, Freeman & Rottmann (ECCV 2024 W). Summarised their models, prompts and results in results/prior_work.md.
 Key point: Grounding DINO with the prompt "foreground objects" reaches 0.483 AP on RoadObstacle21. That is the number to beat.
+## Day 3
+Downloaded RoadObstacle21 (30 val / 412 test) and RoadAnomaly21 (10 val / 100 test).
+Labels are pixel masks only for the validation images.
+RoadObstacle21: small objects on the road (sled, toy motorbike, small dark items), often far away;
+fog, snow, low sun glare, night. RoadAnomaly21: large animals (horses, bear, boar, sheep).
+Design notes: small objects are the main challenge; glare/snow edges/night likely false alarms;
+known-object removal must use Cityscapes classes only, because COCO animals are anomalies here.
+## Day 4
+Validation labels from masks: RoadObstacle21 30 images / 45 boxes, RoadAnomaly21 10 images / 16 boxes.
+Scorer = COCO bbox evaluation as in the official OoDIS script (pycocotools 2.0.7, numpy<2).
+Sanity checks: perfect boxes AP 100; whole-image boxes AP ~0. Pipeline works.
+Finding: the public OoDIS detection scorer only scores Fishyscapes L&F; asked the organizers.
+Submission image ids end in .png; every test image needs at least one box.
+Email sent to the organizers (rules on foundation models, scored datasets, validation labels).
+## Day 5
+Installed torch + transformers in the ovd env; T4 works.
+Grounding DINO Tiny (IDEA-Research/grounding-dino-tiny), prompt "foreground objects.", threshold 0.1:
+~510 ms per image, 2.08 GB GPU memory. On validation_10 it finds the 3 small obstacles,
+plus one huge box covering most of the image (false alarm; candidate fix: maximum box size).## Day 5
+Installed torch + transformers in the ovd env; T4 works.
+Grounding DINO Tiny (IDEA-Research/grounding-dino-tiny), prompt "foreground objects.", threshold 0.1:
+~510 ms per image, 2.08 GB GPU memory. On validation_10 it finds the 3 small obstacles,
+plus one huge box covering most of the image (false alarm; candidate fix: maximum box size).

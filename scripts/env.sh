@@ -1,0 +1,7 @@
+# Run in every new terminal:  source scripts/env.sh
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES=1                          # the Tesla T4
+export OVD_DATA=/scratch/$USER/oodis
+export OVD_ENV=/scratch/$USER/envs/ovd
+export HF_HOME=/scratch/$USER/cache/huggingface        # model downloads, not in home
+export PY=$OVD_ENV/bin/python
