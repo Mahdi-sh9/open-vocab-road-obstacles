@@ -49,3 +49,8 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - False alarms seen in vis/: parked cars and bus, the ego car's hood star (every L&F frame), huge boxes.
 - Week 3 plan: known-object removal (RF-DETR, Cityscapes classes), ego-car filter, max box-size filter. All tuned on val only.
 - YOLOE-26s (16.3 FS AP) stays the best Fishyscapes baseline so far.
+
+## Day 8 (3 Dec): SAM 3 baseline
+- SAM 3, "foreground objects.", threshold 0.05: RO 25.6 / RA 54.9 / FS 7.9 AP, FS AR100 46.5. 1945 ms/image, 5.0 GB on T4.
+- Same pattern as GDINO: high recall, poor ranking. Too slow to be the main detector.
+- Conclusion of baselines: the contribution should be removing and re-ranking false alarms, not a new detector. Main candidate: GDINO-T (best recall).
