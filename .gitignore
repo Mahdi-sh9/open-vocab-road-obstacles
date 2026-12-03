@@ -1,0 +1,4 @@
+*.pt
+*.pth
+*.ts
+__pycache__/
