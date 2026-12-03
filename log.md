@@ -42,3 +42,10 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Prompt "foreground objects.", imgsz 1280. At threshold 0.1 YOLOE scores near 0 AP: its scores for an abstract prompt are tiny.
 - YOLOE-26l at 0.001: RO 29.8 / RA 25.2 / FS 10.5 AP (GDINO-T at 0.1: 71.0 / 91.5 / 11.9). About 75 ms and 0.4 GB vs 533 ms and 2.1 GB.
 - To do on Day 9: test GDINO at lower thresholds too, for a fair comparison.- YOLOE-26s at 0.001: RO 41.5 / RA 20.3 / FS 16.3 AP (AR100 FS 40.5). Best on Fishyscapes so far; check on Day 9 that it holds after tuning thresholds.
+
+## Day 8a (3 Dec): Grounding DINO threshold check (SAM 3 access pending)
+- GDINO-T on FS: AP 11.9 / 12.1 / 12.2 at thresholds 0.1 / 0.05 / 0.02; AR100 43 -> 51.
+- Lower thresholds raise recall but not AP: GDINO finds the obstacles but ranks them below false alarms.
+- False alarms seen in vis/: parked cars and bus, the ego car's hood star (every L&F frame), huge boxes.
+- Week 3 plan: known-object removal (RF-DETR, Cityscapes classes), ego-car filter, max box-size filter. All tuned on val only.
+- YOLOE-26s (16.3 FS AP) stays the best Fishyscapes baseline so far.
