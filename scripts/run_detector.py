@@ -10,8 +10,16 @@ import torch
 from PIL import Image
 
 DATA = os.environ['OVD_DATA']
-SETS = {'roadobstacle': 'RoadObstacle21', 'roadanomaly': 'RoadAnomaly21'}
+IMAGE_DIRS = {'roadobstacle': 'smiyc/RoadObstacle21/images',
+              'roadanomaly': 'smiyc/RoadAnomaly21/images',
+              'fishyscapes': 'fishyscapes'}          # split entries for fishyscapes are relative paths
 MODELS = {'gdino-tiny': 'IDEA-Research/grounding-dino-tiny'}
+
+
+def image_id(dataset, entry):
+    name = os.path.basename(entry)
+    # Fishyscapes keeps its full name; the other datasets are always named .png in the benchmark
+    return name if dataset == 'fishyscapes' else os.path.splitext(name)[0] + '.png'
 
 
 class GroundingDino:
@@ -38,6 +46,7 @@ p.add_argument('--model', default='gdino-tiny', choices=list(MODELS))
 p.add_argument('--prompt', required=True)
 p.add_argument('--threshold', type=float, default=0.1)
 p.add_argument('--split', default='val', choices=['val', 'test'])
+p.add_argument('--datasets', nargs='+', default=list(IMAGE_DIRS))
 p.add_argument('--run', required=True, help='name of the output folder')
 a = p.parse_args()
 if a.split == 'test':
@@ -51,20 +60,23 @@ with open(f'{out_dir}/config.json', 'w') as fh:
     json.dump(vars(a), fh, indent=1)
 
 times = []
-for short, folder in SETS.items():
-    names = open(f'splits/{short}_{a.split}.txt').read().split()
+for dataset in a.datasets:
+    split_file = f'splits/{dataset}_{a.split}.txt'
+    if not os.path.exists(split_file):
+        print(f'{dataset}: no {split_file}, skipped')
+        continue
+    entries = open(split_file).read().split()
     preds = []
-    for fname in names:
-        img = Image.open(f'{DATA}/smiyc/{folder}/images/{fname}').convert('RGB')
+    for entry in entries:
+        img = Image.open(f'{DATA}/{IMAGE_DIRS[dataset]}/{entry}').convert('RGB')
         t0 = time.perf_counter()
         boxes, scores = det(img, a.prompt, a.threshold)
         times.append(time.perf_counter() - t0)
-        image_id = os.path.splitext(fname)[0] + '.png'   # the benchmark names every image .png
         for (x1, y1, x2, y2), s in zip(boxes, scores):
-            preds.append({'image_id': image_id, 'category_id': 1, 'score': round(s, 4),
+            preds.append({'image_id': image_id(dataset, entry), 'category_id': 1, 'score': round(s, 4),
                           'bbox': [round(x1, 1), round(y1, 1), round(x2 - x1, 1), round(y2 - y1, 1)]})
-    with open(f'{out_dir}/{short}.json', 'w') as fh:
+    with open(f'{out_dir}/{dataset}.json', 'w') as fh:
         json.dump(preds, fh)
-    print(f'{short}: {len(names)} images, {len(preds)} boxes')
+    print(f'{dataset}: {len(entries)} images, {len(preds)} boxes')
 
 print(f'mean time per image: {1000 * sum(times[1:]) / max(len(times) - 1, 1):.0f} ms (first image excluded)')

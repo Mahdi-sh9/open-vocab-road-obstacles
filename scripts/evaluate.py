@@ -9,7 +9,7 @@ from pycocotools.cocoeval import COCOeval
 
 KEYS = ['AP', 'AP50', 'AP75', 'AP_S', 'AP_M', 'AP_L', 'AR1', 'AR10', 'AR100', 'AR_S', 'AR_M', 'AR_L']
 run_dir, label_dir = Path(sys.argv[1]), Path(sys.argv[2])
-datasets = sys.argv[3:] or ['roadobstacle', 'roadanomaly']
+datasets = sys.argv[3:] or ['roadobstacle', 'roadanomaly', 'fishyscapes']
 
 results = {}
 for d in datasets:

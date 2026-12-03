@@ -28,3 +28,13 @@ Installed torch + transformers in the ovd env; T4 works.
 Grounding DINO Tiny (IDEA-Research/grounding-dino-tiny), prompt "foreground objects.", threshold 0.1:
 ~510 ms per image, 2.08 GB GPU memory. On validation_10 it finds the 3 small obstacles,
 plus one huge box covering most of the image (false alarm; candidate fix: maximum box size).
+## Day 6
+Run script + Grounding DINO Tiny, "foreground objects.", threshold 0.1, ~547 ms/image.
+Validation AP: RoadObstacle21 71.0 (AP50 93.8), RoadAnomaly21 91.5 (AP50 100).
+Much higher than Ilyas et al. on test (48.3 / 19.5) with the same setup:
+our validation sets are tiny (30 / 10 images) and easier than test.
+Decision: add the Fishyscapes L&F validation set (100 images, instance labels) before tuning.
+## Day 6b
+Added Fishyscapes L&F validation: 100 images with OoDIS instance labels (class 26xxx = anomaly).
+Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8, AR100 43.2
+(Ilyas et al.: 22.7 with prompt "objects"). Fishyscapes = main validation set from now on.
