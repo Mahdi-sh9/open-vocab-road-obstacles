@@ -1,0 +1,7 @@
+{
+ "model": "gdino-tiny",
+ "prompt": "foreground objects.",
+ "threshold": 0.1,
+ "split": "val",
+ "run": "gdino_fg_t01"
+}
