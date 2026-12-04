@@ -1,0 +1,13 @@
+{
+ "model": "sam3",
+ "prompt": "objects.",
+ "threshold": 0.05,
+ "imgsz": 1280,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d10_sam3_p1"
+}

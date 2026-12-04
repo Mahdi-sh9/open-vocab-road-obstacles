@@ -1,0 +1,13 @@
+{
+ "model": "yoloe-26l",
+ "prompt": "objects.",
+ "threshold": 0.001,
+ "imgsz": 1280,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d10_yoloe26l_p1"
+}

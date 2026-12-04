@@ -61,3 +61,7 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - On RO/RA "objects." is a bit worse (YOLOE RA 20 -> 10), but those sets are tiny: one prompt for all datasets.
 - Specific prompts ("obstacle.", "object on the road.") are much worse. Table: results/val/day9/table.txt
 - New best baseline: YOLOE-26s + "objects." (26.6 FS AP, ~75 ms/image).
+
+## Day 10 (4 Dec): checkpoint, results table v1 -> results/table_v1.md
+- All baselines run on the T4 (max 5 GB, SAM 3). Best FS: YOLOE-26s 26.6. Best recall and RO/RA: GDINO-T.
+- Week 3: filters (known objects, ego car, box size) on both YOLOE-26s and GDINO-T.
