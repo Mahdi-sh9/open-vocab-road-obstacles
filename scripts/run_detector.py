@@ -10,6 +10,7 @@ import os
 import time
 import torch
 from PIL import Image
+from sam3_det import Sam3
 
 DATA = os.environ['OVD_DATA']
 IMAGE_DIRS = {'roadobstacle': 'smiyc/RoadObstacle21/images',
@@ -17,7 +18,8 @@ IMAGE_DIRS = {'roadobstacle': 'smiyc/RoadObstacle21/images',
               'fishyscapes': 'fishyscapes'}          # split entries for fishyscapes are relative paths
 MODELS = {'gdino-tiny': ('gdino', 'IDEA-Research/grounding-dino-tiny'),
           'yoloe-26s': ('yoloe', 'yoloe-26s-seg.pt'),
-          'yoloe-26l': ('yoloe', 'yoloe-26l-seg.pt')}
+          'yoloe-26l': ('yoloe', 'yoloe-26l-seg.pt'),
+          'sam3': ('sam3', 'facebook/sam3')}
 
 
 def image_id(dataset, entry):
@@ -79,7 +81,7 @@ if a.split == 'test':
 
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 kind, ref = MODELS[a.model]
-det = (GroundingDino if kind == 'gdino' else Yoloe)(ref, device, a.imgsz)
+det = {'gdino': GroundingDino, 'yoloe': Yoloe, 'sam3': Sam3}[kind](ref, device, a.imgsz)
 out_dir = f'{DATA}/runs/{a.run}'
 os.makedirs(out_dir, exist_ok=True)
 with open(f'{out_dir}/config.json', 'w') as fh:

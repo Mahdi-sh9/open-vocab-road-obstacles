@@ -1,0 +1,13 @@
+{
+ "model": "gdino-tiny",
+ "prompt": "objects.",
+ "threshold": 0.02,
+ "imgsz": 1280,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d9_gdino_p1"
+}

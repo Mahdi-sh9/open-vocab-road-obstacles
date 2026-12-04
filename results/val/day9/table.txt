@@ -1,0 +1,13 @@
+run                  prompt                                RO AP  RA AP  FS AP  FS AR
+d9_gdino_p0          foreground objects.                    71.0   91.5   12.2   51.4
+d9_gdino_p1          objects.                               67.8   87.9   15.7   58.3
+d9_gdino_p2          obstacle.                              25.2   86.9   13.3   51.5
+d9_gdino_p3          object on the road.                    15.8   37.4    3.8   28.0
+d9_gdino_p4          small object.                          68.2   91.4   10.4   36.2
+d9_gdino_p5          box . animal . debris . lost cargo .   41.4   83.8   12.2   46.4
+d9_yoloe26s_p0       foreground objects.                    41.5   20.3   16.3   40.5
+d9_yoloe26s_p1       objects.                               34.2    9.7   26.6   42.0
+d9_yoloe26s_p2       obstacle.                               1.2    2.3    5.4   28.7
+d9_yoloe26s_p3       object on the road.                    42.0   13.7   15.9   48.4
+d9_yoloe26s_p4       small object.                          29.4   20.0   14.4   24.9
+d9_yoloe26s_p5       box . animal . debris . lost cargo .   29.9   44.8    9.3   44.0
