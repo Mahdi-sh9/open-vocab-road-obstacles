@@ -5,3 +5,4 @@ export OVD_DATA=/scratch/$USER/oodis
 export OVD_ENV=/scratch/$USER/envs/ovd
 export HF_HOME=/scratch/$USER/cache/huggingface        # model downloads, not in home
 export PY=$OVD_ENV/bin/python
+export RF_PY=/scratch/$USER/envs/rfdetr/bin/python   # RF-DETR has its own env

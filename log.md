@@ -65,3 +65,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 ## Day 10 (4 Dec): checkpoint, results table v1 -> results/table_v1.md
 - All baselines run on the T4 (max 5 GB, SAM 3). Best FS: YOLOE-26s 26.6. Best recall and RO/RA: GDINO-T.
 - Week 3: filters (known objects, ego car, box size) on both YOLOE-26s and GDINO-T.
+
+## Day 11 (4 Dec, unfinished): known-object removal
+- Separate env for RF-DETR: /scratch/$USER/envs/rfdetr ($RF_PY in env.sh).
+- New scripts: known_objects.py (RF-DETR known boxes -> $OVD_DATA/known/), filter_known.py (hard/soft removal).
+- Class list moved to rfdetr.assets.coco_classes (fixed, not yet tested).
+- NEXT: run known_objects.py, check that "car" is the most common class, then step 5 (settings sweep + table).
