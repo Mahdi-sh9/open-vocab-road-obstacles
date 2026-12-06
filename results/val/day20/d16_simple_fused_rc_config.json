@@ -1,0 +1,25 @@
+{
+ "model": "gdino-tiny",
+ "prompt": "objects. [fused]",
+ "threshold": 0.02,
+ "imgsz": 1280,
+ "tiles": [
+  2,
+  2
+ ],
+ "tile_edge_drop": true,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d14_gdino_t22e",
+ "fuse_a": "d14_gdino_t22e",
+ "fuse_b": "d14_yoloe26s_t22e",
+ "fuse_w": 0.9,
+ "fuse_iou": 0.5,
+ "road_from": "d16_simple_fused",
+ "road_mode": "c",
+ "road_beta": 1.0
+}

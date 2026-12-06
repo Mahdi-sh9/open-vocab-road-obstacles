@@ -1,0 +1,21 @@
+FS val objects: small 103, medium 67, large 18
+variant             RO AP  RA AP  FS AP   AP_S   AR_S   AR_M   AR_L
+fused                68.2   35.5   42.5   34.7   54.2   85.4   96.2
+fused_b1             75.7   41.6   40.4   32.1   49.0   82.3   96.2
+fused_b05            75.8   45.7   41.1   33.2   51.1   82.3   96.2
+fused_c               9.2    4.1    8.2    8.8   50.1   77.7   90.6
+gdino                70.9   80.6   24.6   27.2   53.7   85.4   96.2
+gdino_b1             82.4   75.9   35.4   29.1   51.1   83.9   96.2
+gdino_b05            82.2   79.3   33.5   28.6   53.4   85.4   96.2
+gdino_c              39.8   50.1   19.7   17.8   50.7   79.1   90.6
+d20_rg_w0.9          70.4   53.3   42.5   33.3   51.8   85.4   96.2
+d20_rg_w0.95         74.2   58.9   42.6   33.3   51.1   83.9   96.2
+d20_rgy_w0.9         73.1   59.2   42.7   33.5   51.1   83.9   96.2
+d20_rgy_w0.95        76.3   64.7   42.3   33.3   51.1   83.9   96.2
+d16_simple_fused       small objects found 88/103 | median global rank 445
+d14_gdino_t22e         small objects found 88/103 | median global rank 1146
+d14_gdino_t22e_rb1     small objects found 88/103 | median global rank 789
+d20_rg_w0.9            small objects found 88/103 | median global rank 596
+d20_rg_w0.95           small objects found 88/103 | median global rank 712
+d20_rgy_w0.9           small objects found 88/103 | median global rank 516
+d20_rgy_w0.95          small objects found 88/103 | median global rank 687

@@ -142,3 +142,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Agreement GDINO <-> YOLOE (tiles) is the same on all datasets: 0.62-0.68 (top5/top20); YOLOE confirmed by GDINO 0.76 RA vs 0.81 FS (top10/top50).
 - Negative: agreement does not detect the RA21 failure. Both models box normal objects (people, cars, buildings); fusion pushes these up. Consistency is not correctness.
 - Decision: stop problem 2 (E8/BoS only if time). Move to problem 1: E3 (soft road gating with SegFormer Cityscapes), then E2.
+
+## Day 20 (6 Dec): E3 road support (SegFormer-B2 Cityscapes), results/val/day20/road_table.txt
+- Rule: keep if FS AP +1 and RO/RA not down more than 5.
+- GDINO tiles + road (score * mean P(road) below/beside box): RO 70.9 -> 82.4, RA 80.6 -> 75.9, FS 24.6 -> 35.4. Kept.
+- Road on top of fusion: FS 42.5 -> 40.4 (no gain). Mode c (x MSP inside box): fails, the segmenter calls small obstacles road.
+- Road on both models, then fusion w 0.95: RO 76.3 / RA 64.7 / FS 42.3 (fusion alone: 68.2 / 35.5 / 42.5). RA recovers without a per-dataset choice.
+- NEW METHOD: 2x2 tiles + edge fix (GDINO-T, YOLOE-26s) -> road support on both -> rank fusion w 0.95.
+- Small objects still ranked low (median global rank 687 vs 445 for fusion alone). Problem 1 remains: next E2.

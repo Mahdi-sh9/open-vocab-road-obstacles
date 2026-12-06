@@ -1,0 +1,21 @@
+{
+ "model": "yoloe-26s",
+ "prompt": "objects.",
+ "threshold": 0.001,
+ "imgsz": 1280,
+ "tiles": [
+  2,
+  2
+ ],
+ "tile_edge_drop": true,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d14_yoloe26s_t22e",
+ "road_from": "d14_yoloe26s_t22e",
+ "road_mode": "b",
+ "road_beta": 1.0
+}
