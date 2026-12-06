@@ -130,3 +130,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - CHOSEN METHOD: 2x2 tiles + edge fix (GDINO-T 0.02 and YOLOE-26s 0.001, prompt "objects.") -> rank-normalised fusion w 0.9.
 - Negative results for the report: known-object removal (helps a single detector, +10.5, redundant with fusion), IoU-based removal, size filter (hurts RA), ego band.
 - Still open: fusion lowers RA21 (GDINO path 70.4 vs fused 35.5). Decide on Day 20.
+
+## Day 17 (6 Dec): robustness (results/val/day17/robustness.txt)
+- w 0.7/0.8/0.9 = 42.4/42.8/42.5 FS AP (plateau); w 0.95 = 40.8. Fusion IoU 0.3/0.5/0.7 within 0.6 AP.
+- Tiles 2x3: 43.7 FS but RO 68.2 -> 58.5, 3.7 s/image. Bootstrap difference -0.3 to +3.2: not proven. Keep 2x2.
+- Bootstrap: method FS AP 35.2-50.4; gain over start +20.9 to +31.0 (real); full vs simple -1.6 to +2.6 (equal).
+- Report AP with bootstrap ranges: 100 images give about +-7 AP uncertainty.
