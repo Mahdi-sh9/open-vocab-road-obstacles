@@ -79,3 +79,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - IoU instead of "covered": no gain (25.8). Negative result, kept "covered".
 - RA21 drops 87.9 -> 76.5 for GDINO (10 images): RF-DETR may call some anomalies truck/person. Check in Week 4.
 - Chosen: soft + covered. Table: results/val/day11/table.txt
+
+## Day 11 (6 Dec): known-object removal (RF-DETR, Cityscapes classes, kconf 0.5)
+- Class check OK: FS top class car; RO top classes dog/cat (anomalies, kept).
+- GDINO-T "objects.": FS 15.7 -> 26.2 AP with soft removal (score * (1 - covered)). Core idea works.
+- YOLOE-26s: no gain (26.6 -> 26.1); its false alarms are not mainly cars.
+- IoU instead of "covered": no gain (25.8). Negative result, kept "covered".
+- RA21 drops 87.9 -> 76.5 for GDINO (10 images): RF-DETR may call some anomalies truck/person. Check in Week 4.
+- Chosen: soft + covered. Table: results/val/day11/table.txt
