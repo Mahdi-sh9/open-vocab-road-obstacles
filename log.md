@@ -122,3 +122,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Small objects: AP 22.0 -> 34.8, recall 41 -> 55. Still the largest gap (45% never found).
 - Large-object recall dropped 93.8 -> 77.5: find the step in the Week 4 ablation.
 - Images with 0/N found (top 5): 13_Elly_Beinhorn_Str_000003_000140, 01_Hanns_Klemm_Str_45_000008_000060, 01_Hanns_Klemm_Str_45_000003_000090.
+
+## Day 16 (6 Dec): ablation (results/val/ablation_day16.txt)
+- Removing a step from the full method (FS AP 43.2): fusion -13.7, tiling -8.4, edge fix -2.7, ego -0.8, known removal +-0.
+- Known removal is redundant once fusion is used (YOLOE rarely boxes cars), and it caused the large-object recall loss: AR_L 77.5 -> 96.2 without it, RA 28.9 -> 35.5.
+- Rule set before the result: freeze the simplest version if within 1 AP. simple = 42.5 -> chosen.
+- CHOSEN METHOD: 2x2 tiles + edge fix (GDINO-T 0.02 and YOLOE-26s 0.001, prompt "objects.") -> rank-normalised fusion w 0.9.
+- Negative results for the report: known-object removal (helps a single detector, +10.5, redundant with fusion), IoU-based removal, size filter (hurts RA), ego band.
+- Still open: fusion lowers RA21 (GDINO path 70.4 vs fused 35.5). Decide on Day 20.
