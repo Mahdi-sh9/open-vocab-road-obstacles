@@ -1,0 +1,15 @@
+run                  prompt                                RO AP  RA AP  FS AP  FS AR
+d9_gdino_p1_ks       objects.                               67.8   76.5   26.2   56.6
+d12_gdino_ks_egoband objects.                               67.8   76.5   28.3   55.5
+d12_gdino_ks_egostar objects.                               67.8   76.5   28.4   56.6
+d12_gdino_s0.02      objects.                               66.5   35.5   28.9   57.0
+d12_gdino_s0.05      objects.                               68.0   35.5   26.6   56.9
+d12_gdino_s0.1       objects.                               68.0   35.9   26.5   56.9
+d12_gdino_s0.2       objects.                               68.0   47.7   26.3   56.6
+d9_yoloe26s_p1       objects.                               34.2    9.7   26.6   42.0
+d12_yoloe26s_egoband objects.                               34.2    9.7   27.6   40.5
+d12_yoloe26s_egostar objects.                               34.2    9.7   26.9   42.0
+d12_yoloe26s_s0.02   objects.                               35.8    4.8   28.7   42.0
+d12_yoloe26s_s0.05   objects.                               34.4    5.1   27.9   42.0
+d12_yoloe26s_s0.1    objects.                               34.2    4.6   26.8   42.0
+d12_yoloe26s_s0.2    objects.                               34.2    6.8   26.7   42.0

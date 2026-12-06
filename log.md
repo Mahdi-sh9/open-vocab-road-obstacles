@@ -87,3 +87,10 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - IoU instead of "covered": no gain (25.8). Negative result, kept "covered".
 - RA21 drops 87.9 -> 76.5 for GDINO (10 images): RF-DETR may call some anomalies truck/person. Check in Week 4.
 - Chosen: soft + covered. Table: results/val/day11/table.txt
+
+## Day 12 (6 Dec): geometric filters
+- Hotspots (box_hotspots.py): ego hood star at centre x 0.55-0.60, y 0.80-0.85, in 97/100 FS images for GDINO; wide hood boxes at the bottom.
+- Size filter: FS up (GDINO 26.2 -> 28.9 at max-area 0.02) but RA21 collapses 76.5 -> 35.5 (large anomalies). Rejected: it fits L&F's small objects, not a general method.
+- Ego filter, star region 0.52,0.77,0.63,0.88 (FS camera only): GDINO 26.2 -> 28.4, recall and RO/RA unchanged. Kept.
+- Ego band (y > 0.77) loses recall (56.6 -> 55.5): some obstacles are close to the car. Rejected.
+- Method so far: GDINO-T "objects." -> known removal (soft) -> ego star = 28.4 FS AP (start: 15.7).

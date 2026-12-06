@@ -1,0 +1,19 @@
+{
+ "model": "yoloe-26s",
+ "prompt": "objects.",
+ "threshold": 0.001,
+ "imgsz": 1280,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d9_yoloe26s_p1",
+ "geom_from": "d9_yoloe26s_p1",
+ "geom_max_area": 0.1,
+ "geom_ego": null,
+ "geom_ego_datasets": [
+  "fishyscapes"
+ ]
+}
