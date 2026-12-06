@@ -1,0 +1,28 @@
+{
+ "model": "gdino-tiny",
+ "prompt": "objects.",
+ "threshold": 0.02,
+ "imgsz": 1280,
+ "tiles": [
+  2,
+  2
+ ],
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d14_gdino_t22",
+ "filter_from": "d14_gdino_t22",
+ "filter_mode": "soft",
+ "filter_measure": "cover",
+ "filter_overlap": 0.5,
+ "filter_kconf": 0.5,
+ "geom_from": "d14_t22g_g_ks",
+ "geom_max_area": 1.0,
+ "geom_ego": "0.52,0.77,0.63,0.88",
+ "geom_ego_datasets": [
+  "fishyscapes"
+ ]
+}

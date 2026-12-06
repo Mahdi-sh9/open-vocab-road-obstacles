@@ -1,14 +1,13 @@
 """Run a detector on a data split and write predictions in the OoDIS submission format.
-Prompts: phrases separated by dots, e.g. "foreground objects." or "box . animal ."
-Examples:
-  $PY scripts/run_detector.py --model gdino-tiny --prompt "foreground objects." --run gdino_fg_t01
-  $PY scripts/run_detector.py --model yoloe-26l --prompt "foreground objects." --imgsz 1280 --run yoloe26l_fg_t01
+Prompts: phrases separated by dots, e.g. "objects." or "box . animal ."
+--tiles R C: also run on R x C overlapping tiles (enlarged), merge with the full image by NMS.
 Output: $OVD_DATA/runs/<run>/<dataset>.json and config.json"""
 import argparse
 import json
 import os
 import time
 import torch
+import torchvision
 from PIL import Image
 from sam3_det import Sam3
 
@@ -24,7 +23,6 @@ MODELS = {'gdino-tiny': ('gdino', 'IDEA-Research/grounding-dino-tiny'),
 
 def image_id(dataset, entry):
     name = os.path.basename(entry)
-    # Fishyscapes keeps its full name; the other datasets are always named .png in the benchmark
     return name if dataset == 'fishyscapes' else os.path.splitext(name)[0] + '.png'
 
 
@@ -67,11 +65,30 @@ class Yoloe:
         return r.boxes.xyxy.cpu().tolist(), r.boxes.conf.cpu().tolist()
 
 
+def tiled(det, img, prompt, threshold, rows, cols, overlap=0.2):
+    """Full image plus rows x cols overlapping tiles; boxes mapped back and merged by NMS (IoU 0.5)."""
+    boxes, scores = det(img, prompt, threshold)
+    W, H = img.size
+    tw, th = W / (cols - (cols - 1) * overlap), H / (rows - (rows - 1) * overlap)
+    for r in range(rows):
+        for c in range(cols):
+            x0, y0 = int(c * tw * (1 - overlap)), int(r * th * (1 - overlap))
+            crop = img.crop((x0, y0, int(min(W, x0 + tw)), int(min(H, y0 + th))))
+            b, s = det(crop, prompt, threshold)
+            boxes += [[x1 + x0, y1 + y0, x2 + x0, y2 + y0] for x1, y1, x2, y2 in b]
+            scores += s
+    if not boxes:
+        return boxes, scores
+    keep = torchvision.ops.nms(torch.tensor(boxes, dtype=torch.float), torch.tensor(scores, dtype=torch.float), 0.5).tolist()
+    return [boxes[i] for i in keep], [scores[i] for i in keep]
+
+
 p = argparse.ArgumentParser()
 p.add_argument('--model', default='gdino-tiny', choices=list(MODELS))
 p.add_argument('--prompt', required=True)
 p.add_argument('--threshold', type=float, default=0.1)
 p.add_argument('--imgsz', type=int, default=1280, help='input size for YOLOE')
+p.add_argument('--tiles', type=int, nargs=2, default=None, metavar=('ROWS', 'COLS'))
 p.add_argument('--split', default='val', choices=['val', 'test'])
 p.add_argument('--datasets', nargs='+', default=list(IMAGE_DIRS))
 p.add_argument('--run', required=True, help='name of the output folder')
@@ -98,7 +115,10 @@ for dataset in a.datasets:
     for entry in entries:
         img = Image.open(f'{DATA}/{IMAGE_DIRS[dataset]}/{entry}').convert('RGB')
         t0 = time.perf_counter()
-        boxes, scores = det(img, a.prompt, a.threshold)
+        if a.tiles:
+            boxes, scores = tiled(det, img, a.prompt, a.threshold, *a.tiles)
+        else:
+            boxes, scores = det(img, a.prompt, a.threshold)
         times.append(time.perf_counter() - t0)
         for (x1, y1, x2, y2), s in zip(boxes, scores):
             preds.append({'image_id': image_id(dataset, entry), 'category_id': 1, 'score': round(s, 4),

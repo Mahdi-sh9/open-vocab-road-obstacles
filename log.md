@@ -100,3 +100,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Method so far: 12.2 (paper setup) -> 15.7 (prompt) -> 26.2 (known removal) -> 28.4 (ego) -> 34.8 (fusion).
 - Problem: fusion lowers RO21 67.8 -> 58.7 and RA21 76.5 -> 45.6 (YOLOE weak there).
 - Options for Day 20: (a) fusion for all datasets, (b) per dataset chosen on val (fusion for FS only). Depends on which datasets the leaderboard scores (open question to organizers).
+
+## Day 14 (6 Dec): tiling for small objects (2x2 tiles + full image, NMS 0.5)
+- pipeline.sh reproduces Day 13 (28.4 / 34.8): OK.
+- Tiles on both models: FS 34.8 -> 40.5 AP, recall 57 -> 65; RO 58.7 -> 66.5; RA 45.6 -> 18.6 (large anomalies cut into pieces).
+- Time: GDINO 2742 ms + YOLOE 210 ms per image (+ RF-DETR). Offline only.
+- Next: drop tile boxes cut by inner tile borders (fix for RA).
