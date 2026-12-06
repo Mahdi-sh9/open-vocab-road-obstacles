@@ -1,0 +1,11 @@
+run                  prompt                                RO AP  RA AP  FS AP  FS AR
+gdino_fg_t0.02       foreground objects.                    71.0   91.5   12.2   51.4
+d9_gdino_p1          objects.                               67.8   87.9   15.7   58.3
+d9_gdino_p1_ks       objects.                               67.8   76.5   26.2   56.6
+d12_gdino_ks_egostar objects.                               67.8   76.5   28.4   56.6
+d13_fuse_w0.9        objects. [fused]                       58.7   45.6   34.8   56.6
+d14_t22both_fused    objects. [fused]                       66.5   18.6   40.5   65.4
+d14_t22e_fused       objects. [fused]                       68.2   28.9   43.2   66.2
+d14_t22e_g_final     objects.                               70.9   70.4   29.5   66.2
+d9_yoloe26s_p1       objects.                               34.2    9.7   26.6   42.0
+d10_sam3_p1          objects.                               47.2    2.0   21.7   53.5

@@ -116,3 +116,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
   fused FS 40.5 -> 43.2, RA 18.6 -> 28.9, RO 68.2. GDINO path alone: RO 70.9 / RA 70.4 / FS 29.5.
 - RA damage now comes from fusion, not tiling. Day 20 option: fused for FS, GDINO path for RO/RA.
 - Best so far (FS val): tiles 2x2 + edge fix -> known removal -> ego star -> fusion w 0.9 = 43.2 AP.
+
+## Day 15 (6 Dec): checkpoint 3 passed. results/table_v2.md
+- Method 43.2 FS AP vs best baseline 26.6 (YOLOE-26s) and paper setup 12.2.
+- Small objects: AP 22.0 -> 34.8, recall 41 -> 55. Still the largest gap (45% never found).
+- Large-object recall dropped 93.8 -> 77.5: find the step in the Week 4 ablation.
+- Images with 0/N found (top 5): 13_Elly_Beinhorn_Str_000003_000140, 01_Hanns_Klemm_Str_45_000008_000060, 01_Hanns_Klemm_Str_45_000003_000090.
