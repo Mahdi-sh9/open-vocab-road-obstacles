@@ -1,0 +1,17 @@
+{
+ "model": "yoloe-26s",
+ "prompt": "objects.",
+ "threshold": 0.001,
+ "imgsz": 1280,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d9_yoloe26s_p1",
+ "filter_from": "d9_yoloe26s_p1",
+ "filter_mode": "hard",
+ "filter_overlap": 0.7,
+ "filter_kconf": 0.5
+}

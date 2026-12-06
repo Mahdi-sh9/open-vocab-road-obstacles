@@ -1,0 +1,15 @@
+run                  prompt                                RO AP  RA AP  FS AP  FS AR
+d9_yoloe26s_p1       objects.                               34.2    9.7   26.6   42.0
+d9_yoloe26s_p1_kh0.3 objects.                               34.2   10.3   25.8   39.7
+d9_yoloe26s_p1_kh0.5 objects.                               34.2   10.2   25.8   40.3
+d9_yoloe26s_p1_kh0.7 objects.                               34.2   10.1   25.6   40.3
+d9_yoloe26s_p1_khi0.5 objects.                               34.2    7.7   25.6   40.5
+d9_yoloe26s_p1_ks    objects.                               34.2   11.1   26.1   40.5
+d9_yoloe26s_p1_ksi   objects.                               34.2    9.4   25.8   42.0
+d9_gdino_p1          objects.                               67.8   87.9   15.7   58.3
+d9_gdino_p1_kh0.3    objects.                               67.8   76.2   25.8   55.8
+d9_gdino_p1_kh0.5    objects.                               67.8   76.2   25.2   56.8
+d9_gdino_p1_kh0.7    objects.                               67.8   76.9   24.2   56.7
+d9_gdino_p1_khi0.5   objects.                               67.8   75.8   24.8   57.0
+d9_gdino_p1_ks       objects.                               67.8   76.5   26.2   56.6
+d9_gdino_p1_ksi      objects.                               67.8   76.1   25.8   57.0
