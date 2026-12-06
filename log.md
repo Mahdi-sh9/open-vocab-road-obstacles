@@ -94,3 +94,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Ego filter, star region 0.52,0.77,0.63,0.88 (FS camera only): GDINO 26.2 -> 28.4, recall and RO/RA unchanged. Kept.
 - Ego band (y > 0.77) loses recall (56.6 -> 55.5): some obstacles are close to the car. Rejected.
 - Method so far: GDINO-T "objects." -> known removal (soft) -> ego star = 28.4 FS AP (start: 15.7).
+
+## Day 13 (6 Dec): score fusion GDINO + YOLOE-26s (fuse.py: rank-normalised, IoU 0.5 matching)
+- FS AP: w 0.3/0.5/0.7/0.8/0.9 = 28.9/32.5/34.0/34.5/34.8. Plateau 0.7-0.9. Chosen w = 0.9.
+- Method so far: 12.2 (paper setup) -> 15.7 (prompt) -> 26.2 (known removal) -> 28.4 (ego) -> 34.8 (fusion).
+- Problem: fusion lowers RO21 67.8 -> 58.7 and RA21 76.5 -> 45.6 (YOLOE weak there).
+- Options for Day 20: (a) fusion for all datasets, (b) per dataset chosen on val (fusion for FS only). Depends on which datasets the leaderboard scores (open question to organizers).
