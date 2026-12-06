@@ -136,3 +136,4 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Tiles 2x3: 43.7 FS but RO 68.2 -> 58.5, 3.7 s/image. Bootstrap difference -0.3 to +3.2: not proven. Keep 2x2.
 - Bootstrap: method FS AP 35.2-50.4; gain over start +20.9 to +31.0 (real); full vs simple -1.6 to +2.6 (equal).
 - Report AP with bootstrap ranges: 100 images give about +-7 AP uncertainty.
+- GDINO with tiles alone (no fusion): RO 70.9 / RA 80.6 / FS 24.6. Paper setup (GDINO "foreground objects.", no tiles): RO 71.0 / RA 91.5 / FS 12.2.
