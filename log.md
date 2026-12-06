@@ -106,3 +106,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Tiles on both models: FS 34.8 -> 40.5 AP, recall 57 -> 65; RO 58.7 -> 66.5; RA 45.6 -> 18.6 (large anomalies cut into pieces).
 - Time: GDINO 2742 ms + YOLOE 210 ms per image (+ RF-DETR). Offline only.
 - Next: drop tile boxes cut by inner tile borders (fix for RA).
+
+## Day 14 (6 Dec): tiling for small objects (2x2 tiles + full image, NMS 0.5)
+- pipeline.sh reproduces Day 13 (28.4 / 34.8): OK.
+- Tiles on both models: FS 34.8 -> 40.5 AP, recall 57 -> 65; RO 58.7 -> 66.5; RA 45.6 -> 18.6 (large anomalies cut into pieces).
+- Time: GDINO 2742 ms + YOLOE 210 ms per image (+ RF-DETR). Offline only.
+- Next: drop tile boxes cut by inner tile borders (fix for RA).
