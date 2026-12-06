@@ -65,7 +65,7 @@ class Yoloe:
         return r.boxes.xyxy.cpu().tolist(), r.boxes.conf.cpu().tolist()
 
 
-def tiled(det, img, prompt, threshold, rows, cols, overlap=0.2):
+def tiled(det, img, prompt, threshold, rows, cols, overlap=0.2, drop_edge=False):
     """Full image plus rows x cols overlapping tiles; boxes mapped back and merged by NMS (IoU 0.5)."""
     boxes, scores = det(img, prompt, threshold)
     W, H = img.size
@@ -75,8 +75,12 @@ def tiled(det, img, prompt, threshold, rows, cols, overlap=0.2):
             x0, y0 = int(c * tw * (1 - overlap)), int(r * th * (1 - overlap))
             crop = img.crop((x0, y0, int(min(W, x0 + tw)), int(min(H, y0 + th))))
             b, s = det(crop, prompt, threshold)
-            boxes += [[x1 + x0, y1 + y0, x2 + x0, y2 + y0] for x1, y1, x2, y2 in b]
-            scores += s
+            cw, ch = crop.size
+            for (x1, y1, x2, y2), sc in zip(b, s):
+                if drop_edge and ((x0 > 0 and x1 <= 2) or (y0 > 0 and y1 <= 2) or
+                                  (x0 + cw < W and x2 >= cw - 2) or (y0 + ch < H and y2 >= ch - 2)):
+                    continue   # cut by an inner tile border: a piece of a larger object
+                boxes.append([x1 + x0, y1 + y0, x2 + x0, y2 + y0]); scores.append(sc)
     if not boxes:
         return boxes, scores
     keep = torchvision.ops.nms(torch.tensor(boxes, dtype=torch.float), torch.tensor(scores, dtype=torch.float), 0.5).tolist()
@@ -89,6 +93,7 @@ p.add_argument('--prompt', required=True)
 p.add_argument('--threshold', type=float, default=0.1)
 p.add_argument('--imgsz', type=int, default=1280, help='input size for YOLOE')
 p.add_argument('--tiles', type=int, nargs=2, default=None, metavar=('ROWS', 'COLS'))
+p.add_argument('--tile-edge-drop', action='store_true', help='drop tile boxes cut by an inner tile border')
 p.add_argument('--split', default='val', choices=['val', 'test'])
 p.add_argument('--datasets', nargs='+', default=list(IMAGE_DIRS))
 p.add_argument('--run', required=True, help='name of the output folder')
@@ -116,7 +121,7 @@ for dataset in a.datasets:
         img = Image.open(f'{DATA}/{IMAGE_DIRS[dataset]}/{entry}').convert('RGB')
         t0 = time.perf_counter()
         if a.tiles:
-            boxes, scores = tiled(det, img, a.prompt, a.threshold, *a.tiles)
+            boxes, scores = tiled(det, img, a.prompt, a.threshold, *a.tiles, drop_edge=a.tile_edge_drop)
         else:
             boxes, scores = det(img, a.prompt, a.threshold)
         times.append(time.perf_counter() - t0)

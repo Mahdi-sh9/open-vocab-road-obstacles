@@ -112,3 +112,7 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Tiles on both models: FS 34.8 -> 40.5 AP, recall 57 -> 65; RO 58.7 -> 66.5; RA 45.6 -> 18.6 (large anomalies cut into pieces).
 - Time: GDINO 2742 ms + YOLOE 210 ms per image (+ RF-DETR). Offline only.
 - Next: drop tile boxes cut by inner tile borders (fix for RA).
+- Edge fix (--tile-edge-drop: drop tile boxes touching an inner tile border):
+  fused FS 40.5 -> 43.2, RA 18.6 -> 28.9, RO 68.2. GDINO path alone: RO 70.9 / RA 70.4 / FS 29.5.
+- RA damage now comes from fusion, not tiling. Day 20 option: fused for FS, GDINO path for RO/RA.
+- Best so far (FS val): tiles 2x2 + edge fix -> known removal -> ego star -> fusion w 0.9 = 43.2 AP.
