@@ -1,0 +1,28 @@
+{
+ "model": "gdino-tiny",
+ "prompt": "objects. [fused]",
+ "threshold": 0.02,
+ "imgsz": 1280,
+ "tiles": [
+  2,
+  2
+ ],
+ "tile_edge_drop": true,
+ "split": "val",
+ "datasets": [
+  "roadobstacle",
+  "roadanomaly",
+  "fishyscapes"
+ ],
+ "run": "d14_gdino_t22e",
+ "road_from": "d14_gdino_t22e",
+ "road_mode": "b",
+ "road_beta": 1.0,
+ "fuse_a": "d14_gdino_t22e_rb1",
+ "fuse_b": "d14_yoloe26s_t22e_rb1",
+ "fuse_w": 0.95,
+ "fuse_iou": 0.5,
+ "contrast_from": "d20_rgy_w0.95",
+ "contrast_b": 0.5,
+ "contrast_mode": "small boxes, within size class"
+}

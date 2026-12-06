@@ -150,3 +150,10 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Road on both models, then fusion w 0.95: RO 76.3 / RA 64.7 / FS 42.3 (fusion alone: 68.2 / 35.5 / 42.5). RA recovers without a per-dataset choice.
 - NEW METHOD: 2x2 tiles + edge fix (GDINO-T, YOLOE-26s) -> road support on both -> rank fusion w 0.95.
 - Small objects still ranked low (median global rank 687 vs 445 for fusion alone). Problem 1 remains: next E2.
+
+## Day 21 (6 Dec): E2 zoomed DINOv2 contrast vs road patches (contrast.py), negative
+- No NaN (checked). Real objects get LOWER contrast than false alarms (median 0.44 vs 0.58): max-over-patches grows with box size.
+- Within size classes the direction is right but weak: tiny 0.354 vs 0.295, small 0.470 vs 0.446, larger 0.493 vs 0.610 (reversed).
+- Rescoring all boxes: FS 42.3 -> 2.9 (b 0.5). Only small boxes, within size class: FS 42.3 -> 23.7; small median rank 687 -> 560.
+- Lesson: fused scores are densely packed, so a weak extra factor reorders a lot. Only strong signals help (road support did).
+- E2 stopped. Method unchanged: tiles + edge fix -> road support on both -> fusion w 0.95.
