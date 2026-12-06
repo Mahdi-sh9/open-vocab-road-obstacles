@@ -1,0 +1,8 @@
+A = d14_gdino_t22e, B = d14_yoloe26s_t22e  (top 5 confirmed by the other top 20, IoU 0.3)
+roadobstacle  A confirmed by B: mean 0.62  |  B confirmed by A: mean 0.65  |  images 30
+roadanomaly   A confirmed by B: mean 0.64  |  B confirmed by A: mean 0.68  |  images 10
+fishyscapes   A confirmed by B: mean 0.64  |  B confirmed by A: mean 0.66  |  images 100
+A = d14_gdino_t22e, B = d14_yoloe26s_t22e  (top 10 confirmed by the other top 50, IoU 0.3)
+roadobstacle  A confirmed by B: mean 0.49  |  B confirmed by A: mean 0.75  |  images 30
+roadanomaly   A confirmed by B: mean 0.54  |  B confirmed by A: mean 0.76  |  images 10
+fishyscapes   A confirmed by B: mean 0.58  |  B confirmed by A: mean 0.81  |  images 100

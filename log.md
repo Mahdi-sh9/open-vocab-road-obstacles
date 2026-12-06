@@ -137,3 +137,8 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Bootstrap: method FS AP 35.2-50.4; gain over start +20.9 to +31.0 (real); full vs simple -1.6 to +2.6 (equal).
 - Report AP with bootstrap ranges: 100 images give about +-7 AP uncertainty.
 - GDINO with tiles alone (no fusion): RO 70.9 / RA 80.6 / FS 24.6. Paper setup (GDINO "foreground objects.", no tiles): RO 71.0 / RA 91.5 / FS 12.2.
+
+## Day 19 (6 Dec): E7 agreement signal (results/val/day19/agreement.txt), label-free
+- Agreement GDINO <-> YOLOE (tiles) is the same on all datasets: 0.62-0.68 (top5/top20); YOLOE confirmed by GDINO 0.76 RA vs 0.81 FS (top10/top50).
+- Negative: agreement does not detect the RA21 failure. Both models box normal objects (people, cars, buildings); fusion pushes these up. Consistency is not correctness.
+- Decision: stop problem 2 (E8/BoS only if time). Move to problem 1: E3 (soft road gating with SegFormer Cityscapes), then E2.
