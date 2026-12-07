@@ -157,3 +157,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Rescoring all boxes: FS 42.3 -> 2.9 (b 0.5). Only small boxes, within size class: FS 42.3 -> 23.7; small median rank 687 -> 560.
 - Lesson: fused scores are densely packed, so a weak extra factor reorders a lot. Only strong signals help (road support did).
 - E2 stopped. Method unchanged: tiles + edge fix -> road support on both -> fusion w 0.95.
+
+## Paper v2, Step 0 (7 Dec): zoom probe (zoom_probe.py), far band = horizon -3% .. +20% of height, road width
+- 101 of 103 small FS val objects lie in the far band.
+- zoom 1/2/4/6: found 73/90/91/96 of 101; median score 0.12/0.23/0.32/0.31; false alarms above the true box 14/7/7/13; false alarms per band 98/140/378/1041.
+- GO, with a limit: zoom helps up to ~2x (half the false alarms above), beyond 4x false alarms explode.
+- Next: Step 0b cross-zoom consistency; Step 1 band zoom 2-3x vs 2x2 tiles at equal runtime.
