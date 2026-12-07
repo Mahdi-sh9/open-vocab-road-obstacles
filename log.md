@@ -163,3 +163,10 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - zoom 1/2/4/6: found 73/90/91/96 of 101; median score 0.12/0.23/0.32/0.31; false alarms above the true box 14/7/7/13; false alarms per band 98/140/378/1041.
 - GO, with a limit: zoom helps up to ~2x (half the false alarms above), beyond 4x false alarms explode.
 - Next: Step 0b cross-zoom consistency; Step 1 band zoom 2-3x vs 2x2 tiles at equal runtime.
+
+## Paper v2, Step 0b (7 Dec): cross-zoom consistency (zoom_consistency.py), negative
+- Boxes at 2x confirmed at both 1x and 4x: real objects 90%, false alarms 54%.
+- Mean score over zooms: false alarms above the real box 7 -> 10.5 (worse: tiny objects score low at 1x).
+- Gate (x0.1 if not confirmed at both): median 7 -> 6, mean 16.1 -> 18.4. No real gain.
+- The false alarms that outrank real objects are the strong, persistent ones (gravel, marks); consistency does not separate them.
+- Remaining: Step 1, band zoom vs 2x2 tiles at equal runtime.
