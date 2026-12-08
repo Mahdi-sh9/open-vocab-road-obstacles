@@ -193,3 +193,8 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - RbA on RA(38): GDINO+road 40.0 -> 39.4, method 34.6 -> 33.6. RbA rejected.
 - Fusion weight (sum RO+RA38+FS): w 0.95 153.1 | 0.97 156.6 | 0.99 158.5 | 1.0 157.8.
 - VERSION 2 (freeze-v2): same as freeze-v1 but fusion w 0.99. Val: RO 80.6 / RA(38) 38.6 / FS 39.3.
+
+## Test v2 (8 Dec): Unified 41.90 (v1 41.96) | FS 33.37 | RA 21.20 | RO 52.61
+- RA +4.5 (predicted +4.0 by the enlarged RA val: it works). FS -2.2 (predicted -3.0). RO +0.2 (predicted +4.3: RO val of 30 images is unrepresentative).
+- Unified weights, solved from 3 entries: about 0.52 RO + 0.35 FS + 0.13 RA. RO dominates the leaderboard.
+- Keep v1 as main leaderboard entry. Next: a larger RO-like validation set (no overlap with test).
