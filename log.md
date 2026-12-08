@@ -170,3 +170,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Gate (x0.1 if not confirmed at both): median 7 -> 6, mean 16.1 -> 18.4. No real gain.
 - The false alarms that outrank real objects are the strong, persistent ones (gravel, marks); consistency does not separate them.
 - Remaining: Step 1, band zoom vs 2x2 tiles at equal runtime.
+
+## Test result (8 Dec 2026), single submission of freeze-v1
+- Unified AP 41.96 | Fishyscapes 35.56 | RoadAnomaly21 16.71 | RoadObstacle21 52.37 (AP50 56.8 unified).
+- Leaderboard: rank 3 of 5 visible (danielbogdoll 49.24: FS 41.3 / RA 27.8 / RO 59.8; sadiailyas 47.05).
+- Leaderboard "Unified" combines all three datasets (answers the open question; public script is outdated).
+- vs Ilyas et al. 2024 (GDINO, test): FS +12.9, RO +4.1, RA -6.0.
+- Val vs test: FS 42.3 -> 35.6 (inside bootstrap range 35.2-50.4); RO 76.3 -> 52.4; RA 64.7 -> 16.7 (10 val images misled us).
+- Biggest gap: RA21 (web images, YOLOE + fusion push up normal objects). Next: small objects (FS AP_S 26.0).
