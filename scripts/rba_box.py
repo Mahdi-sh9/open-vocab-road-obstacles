@@ -30,6 +30,8 @@ for d in IMAGE_DIRS:
         name = os.path.basename(e)
         iid = name if d == 'fishyscapes' else os.path.splitext(name)[0] + '.png'
         info[iid] = (Image.open(f'{DATA}/{IMAGE_DIRS[d]}/{e}').size, os.path.splitext(name)[0])
+    if not os.path.exists(f'{DATA}/runs/{a.run}/{d}.json'):
+        continue
     preds, cache, vals = json.load(open(f'{DATA}/runs/{a.run}/{d}.json')), {}, []
     for q in preds:
         (W, H), stem = info[q['image_id']]

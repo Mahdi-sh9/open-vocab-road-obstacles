@@ -10,6 +10,8 @@ cfg = json.load(open(f'{DATA}/runs/{a.run}/config.json')); cfg.update(rba_from=a
 out_dir = f'{DATA}/runs/{a.out_run}'; os.makedirs(out_dir, exist_ok=True)
 json.dump(cfg, open(f'{out_dir}/config.json', 'w'), indent=1)
 for d in ['roadobstacle', 'roadanomaly', 'fishyscapes']:
+    if not os.path.exists(f'{DATA}/runs/{a.run}/{d}.json'):
+        continue
     preds, v = json.load(open(f'{DATA}/runs/{a.run}/{d}.json')), json.load(open(f'{DATA}/rbabox/{a.run}_{a.stat}/{d}.json'))
     ref = np.sort(v)
     pct = (np.searchsorted(ref, v, 'left') + np.searchsorted(ref, v, 'right')) / (2 * len(ref))   # ties share a rank
