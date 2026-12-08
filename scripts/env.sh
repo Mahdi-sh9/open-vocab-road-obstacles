@@ -6,3 +6,5 @@ export OVD_ENV=/scratch/$USER/envs/ovd
 export HF_HOME=/scratch/$USER/cache/huggingface        # model downloads, not in home
 export PY=$OVD_ENV/bin/python
 export RF_PY=/scratch/$USER/envs/rfdetr/bin/python   # RF-DETR has its own env
+export RBA_PY=/scratch/$USER/envs/rba/bin/python   # RbA has its own env
+export RBA_DIR=/scratch/$USER/RbA

@@ -178,3 +178,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - vs Ilyas et al. 2024 (GDINO, test): FS +12.9, RO +4.1, RA -6.0.
 - Val vs test: FS 42.3 -> 35.6 (inside bootstrap range 35.2-50.4); RO 76.3 -> 52.4; RA 64.7 -> 16.7 (10 val images misled us).
 - Biggest gap: RA21 (web images, YOLOE + fusion push up normal objects). Next: small objects (FS AP_S 26.0).
+
+## Paper v2 (8 Dec): RbA box evidence (Swin-B, Cityscapes + COCO outliers; rba_maps.py, rba_box.py, rba_rescore.py)
+- Setup: own env; detectron2 built without CUDA (CUDA_VISIBLE_DEVICES="" during build); MSDeformAttn PyTorch fallback. 0.9 s/image on T4.
+- Box statistic: q90 saturates at 0 (useless on FS). mean / frac (share of pixels with RbA > -0.1) separate well: AUROC RO 0.78-0.96, RA 0.64-0.70, FS 0.67-0.83.
+- Rescoring AFTER fusion collapses AP (FS 42.3 -> 2-25): fused scores are uniform ranks, so any factor reorders the top. Same cause as E2.
+- Lesson: evidence must enter BEFORE rank fusion, on raw detector scores (as road support does).
+- Before fusion (frac, b 0.5): RO 75.1 / RA 62.1 / FS 42.4, sum -3.7. Rejected: overlaps with road support.
+- Problem: RA21 val (10 images, 64.7) does not reflect RA21 test (16.7). Next: larger RA-like validation set (Road Anomaly 2019, ~60 images).
