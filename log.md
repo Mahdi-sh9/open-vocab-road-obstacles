@@ -204,3 +204,8 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Representative: paper setup scores 48.3 on RO(263) = paper's RO21 test number 48.3 (old 30-image val: 71.0).
 - Weighted val score (0.52 RO + 0.35 FS + 0.13 RA): w 0.95/0.97/0.99/1.0 = 54.8/55.0/54.7/53.2. Flat, as on test (v1 41.96, v2 41.90). w question closed; v1 stays.
 - Next: re-check decisions made on the old 30 RO images (2x3 tiles, prompt, threshold) on RO(263).
+
+## (9 Dec) Re-check 2x3 tiles on enlarged val (run_val_t23.sh)
+- Weighted (0.52 RO + 0.35 FS + 0.13 RA): 2x2 54.8 vs 2x3 55.5 (+0.7 < 1.0 rule). Rejected, v1 stays. 2x3 is ~30% slower.
+- RO(263): 68.2 vs 68.2. The Day 17 "RO -10 with 2x3" was an artefact of the 30-image RO val.
+- FS: 42.3 -> 44.1, AP_S 33.3 -> 37.7. Option for small-object focus (report in paper).
