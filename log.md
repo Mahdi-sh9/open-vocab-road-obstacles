@@ -198,3 +198,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - RA +4.5 (predicted +4.0 by the enlarged RA val: it works). FS -2.2 (predicted -3.0). RO +0.2 (predicted +4.3: RO val of 30 images is unrepresentative).
 - Unified weights, solved from 3 entries: about 0.52 RO + 0.35 FS + 0.13 RA. RO dominates the leaderboard.
 - Keep v1 as main leaderboard entry. Next: a larger RO-like validation set (no overlap with test).
+
+## (9 Dec) RO validation enlarged with SOS (Street Obstacle Sequences, Zenodo 7144906)
+- Every 5th labeled frame: 233 frames, 309 boxes (add_sos.py; instance_ood within semantic_ood == 254). RO val: 263 images. Backups *_ro21only.
+- Representative: paper setup scores 48.3 on RO(263) = paper's RO21 test number 48.3 (old 30-image val: 71.0).
+- Weighted val score (0.52 RO + 0.35 FS + 0.13 RA): w 0.95/0.97/0.99/1.0 = 54.8/55.0/54.7/53.2. Flat, as on test (v1 41.96, v2 41.90). w question closed; v1 stays.
+- Next: re-check decisions made on the old 30 RO images (2x3 tiles, prompt, threshold) on RO(263).
