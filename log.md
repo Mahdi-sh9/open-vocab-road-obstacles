@@ -220,3 +220,8 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Box voting (box_vote.py; average with best-matching boxes from GDINO/YOLOE 2x2 and 2x3 runs, IoU 0.5/0.7):
   weighted 54.4-54.6 (v1 54.8). No gain: sources share the same systematic, resolution-limited edge errors.
   Only a higher-resolution view can help: zoom re-detection (next) or SAM ViT-H.
+
+## (11 Dec) SAM ViT-H box refinement -> VERSION 3 (freeze-v3)
+- Val: H mean(old, SAM-H) + 0.5 px: RO 69.7 / RA 34.7 / FS 43.4, weighted 55.9 (v1 54.8, +1.1).
+- Paired bootstrap vs v1: RO +0.7 to +2.2, FS +0.6 to +1.7 (both above 0: real, small gain).
+- VERSION 3 = v1 + refine_sam.py (facebook/sam-vit-huge, top 30 boxes, 3x crop, max 1024) + box_adjust.py mean with old box, k 0.5.
