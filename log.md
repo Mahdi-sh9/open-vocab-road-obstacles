@@ -209,3 +209,11 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Weighted (0.52 RO + 0.35 FS + 0.13 RA): 2x2 54.8 vs 2x3 55.5 (+0.7 < 1.0 rule). Rejected, v1 stays. 2x3 is ~30% slower.
 - RO(263): 68.2 vs 68.2. The Day 17 "RO -10 with 2x3" was an artefact of the 30-image RO val.
 - FS: 42.3 -> 44.1, AP_S 33.3 -> 37.7. Option for small-object focus (report in paper).
+
+## (11 Dec) Localisation analysis and SAM box refinement
+- RO(263) error analysis (error_analysis.py): 99-100% of objects found, top-100 precision 100%. Loss is box precision: RO AP50 88 vs AP 68.
+- Ceiling with perfect boxes for found objects (oracle_boxes.py): RO +19.8, RA +13.5, FS +11.5 (weighted about +16).
+- SAM ViT-B refinement (refine_sam.py, top 30 boxes, 3x crop): RO 62.0, FS 37.3, weighted 49.7 (v1 54.8). Worse.
+- compare_boxes.py: SAM boxes 1-2 px too small on all sides (threshold of upsampled mask); old boxes have IoU 0.82-0.90 and no bias (old +-1 px both worse).
+- box_adjust.py: best = mean(old, SAM) + 0.5 px: weighted 55.4 (+0.6 < 1 rule). Rejected.
+- Running: SAM ViT-H (run_samh.sh). If < +1 again: stop box refinement.
