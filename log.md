@@ -217,3 +217,6 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - compare_boxes.py: SAM boxes 1-2 px too small on all sides (threshold of upsampled mask); old boxes have IoU 0.82-0.90 and no bias (old +-1 px both worse).
 - box_adjust.py: best = mean(old, SAM) + 0.5 px: weighted 55.4 (+0.6 < 1 rule). Rejected.
 - Running: SAM ViT-H (run_samh.sh). If < +1 again: stop box refinement.
+- Box voting (box_vote.py; average with best-matching boxes from GDINO/YOLOE 2x2 and 2x3 runs, IoU 0.5/0.7):
+  weighted 54.4-54.6 (v1 54.8). No gain: sources share the same systematic, resolution-limited edge errors.
+  Only a higher-resolution view can help: zoom re-detection (next) or SAM ViT-H.
