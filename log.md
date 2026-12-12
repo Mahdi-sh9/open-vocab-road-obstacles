@@ -225,3 +225,9 @@ Grounding DINO Tiny, "foreground objects.", 0.1: Fishyscapes AP 11.9, AP50 15.8,
 - Val: H mean(old, SAM-H) + 0.5 px: RO 69.7 / RA 34.7 / FS 43.4, weighted 55.9 (v1 54.8, +1.1).
 - Paired bootstrap vs v1: RO +0.7 to +2.2, FS +0.6 to +1.7 (both above 0: real, small gain).
 - VERSION 3 = v1 + refine_sam.py (facebook/sam-vit-huge, top 30 boxes, 3x crop, max 1024) + box_adjust.py mean with old box, k 0.5.
+
+## (12 Dec) Zoom re-detection (zoom_refine.py, GDINO on 2x crop of top-10 boxes, guards: IoU >= 0.5, not touching crop edge)
+- Weighted: replace 54.9 | mean(old, zoom) 55.5 | mean3(old, zoom, SAM-H) 55.1 | mean3 + 0.5 px 55.8. v3 = 55.9. Not adopted.
+- SAM-B, SAM-H, box voting and zoom re-detection all reach about +1 at most, far below the oracle ceiling (+16).
+- Likely cause: label uncertainty (~1 px at mask edges) makes IoU 0.85-0.95 unreachable for ~10 px objects. Most of the ceiling is not achievable.
+- FINAL METHOD: v3 (freeze-v3). Stop box-precision work; next: write the paper.
