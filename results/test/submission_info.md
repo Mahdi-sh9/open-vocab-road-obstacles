@@ -6,3 +6,4 @@
 - Official verify_submission.py --task detection: passed
 - Note: the 100 Fishyscapes val images used for tuning are part of the Fishyscapes test set (4.5%).
 - Uploaded: 8 Dec 2026 | Unified AP 41.96 | FS 35.56 | RA 16.71 | RO 52.37 | rank 3 of 5 visible entries (top: 49.24)
+- v3 uploaded 12 Dec 2026: Unified AP 42.24, 3rd place on the public leaderboard (mahdi_sh9)

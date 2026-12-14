@@ -10,3 +10,7 @@ echo "Data in $DATA/smiyc"
 # Fishyscapes Lost & Found (manual):
 #   images: hf_hub_download('kumuji/lost_and_found', 'leftImg8bit.zip', repo_type='dataset') -> unzip into $OVD_DATA/fishyscapes
 #   val labels: fs_lost_found_instance.zip (Fishyscapes) -> gtCoarse/{train,test}/<city>/*_gtCoarse_instanceIds.png in $OVD_DATA/fishyscapes
+
+# Fishyscapes Lost & Found (manual):
+#   images: hf_hub_download('kumuji/lost_and_found', 'leftImg8bit.zip', repo_type='dataset') -> unzip into $OVD_DATA/fishyscapes
+#   val labels: fs_lost_found_instance.zip (Fishyscapes) -> gtCoarse/{train,test}/<city>/*_gtCoarse_instanceIds.png in $OVD_DATA/fishyscapes
