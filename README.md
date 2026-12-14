@@ -5,8 +5,8 @@ The method combines frozen, publicly available models: two open-vocabulary detec
 Cityscapes, and SAM. It is evaluated on the [OoDIS anomaly detection benchmark](https://vision.rwth-aachen.de/oodis)
 (RoadObstacle21, RoadAnomaly21, Fishyscapes Lost & Found) and runs on a single NVIDIA T4 (16 GB).
 
-**Test result (OoDIS detection, CodaLab):** 41.96 Unified AP, 3rd-best score on the public leaderboard,
-+5.8 AP over the published open-vocabulary baseline, without any training.
+**Test result (OoDIS detection, CodaLab):** 42.24 Unified AP, 3rd place on the public leaderboard,
++6.0 AP over the published open-vocabulary baseline, without any training.
 
 ---
 
@@ -43,9 +43,9 @@ Design principles that came out of the experiments:
 | Open-vocabulary baseline (Ilyas et al., 2024) | – | 22.7 | 22.7 | 48.3 |
 | **v1** (frozen before test) | **41.96** | 35.56 | 16.71 | 52.37 |
 | v2 (fusion weight 0.99) | 41.90 | 33.37 | 21.20 | 52.61 |
-| v3 (+ SAM ViT-H box refinement) | pending | | | |
+| **v3** (+ SAM ViT-H box refinement) | **42.24** | – | – | – |
 
-v2 and v3 were submitted after v1 and are reported as separate submissions.
+v2 and v3 were submitted after v1 and are reported as separate submissions. Per-dataset v3 scores: see the leaderboard entry (mahdi_sh9).
 The Unified score weights the datasets roughly as 0.52 RO + 0.35 FS + 0.13 RA (solved from published entries).
 
 ### Validation (enlarged, see below)
